@@ -1,0 +1,386 @@
+@import '../variables/variables.css';
+
+.settings-card-container {
+  width: 80%;
+  height: auto;
+  background-color: var(--bean-light);
+  border-radius: var(--bean-btn-radius);
+  box-shadow: var(--bean-shadow-md);
+  border: 1.5px solid var(--bean-gray-border);
+  padding: 24px;
+  transition: var(--bean-transition);
+  margin: 10px auto;
+}
+
+.settings-header {
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--bean-gray-border);
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bean-gray-light);
+  color: var(--bean-dark);
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--bean-transition);
+  box-shadow: var(--bean-shadow-sm);
+}
+
+.back-button:hover {
+  background-color: var(--bean-primary);
+  color: var(--bean-light);
+  transform: translateY(-2px);
+}
+
+.settings-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--bean-primary);
+  margin: 0;
+  transition: var(--bean-transition);
+}
+
+.settings-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background-color: var(--bean-light);
+  border: 1.5px solid var(--bean-gray-border);
+  border-radius: var(--bean-btn-radius);
+  cursor: pointer;
+  transition: var(--bean-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.settings-option::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--bean-primary-light), transparent);
+  transition: left 0.5s ease;
+}
+
+.settings-option:hover::before {
+  left: 100%;
+}
+
+.settings-option:hover {
+  background-color: var(--bean-primary);
+  border-color: var(--bean-primary);
+  transform: translateX(4px);
+  box-shadow: var(--bean-shadow-md);
+}
+
+.option-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--bean-primary-light);
+  color: var(--bean-primary);
+  font-size: 20px;
+  transition: var(--bean-transition);
+  z-index: 1;
+  position: relative;
+}
+
+.settings-option:hover .option-icon {
+  background-color: var(--bean-light);
+  color: var(--bean-primary);
+  transform: scale(1.1);
+}
+
+.option-content {
+  flex: 1;
+  z-index: 1;
+  position: relative;
+}
+
+.option-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bean-dark);
+  margin: 0 0 4px 0;
+  transition: var(--bean-transition);
+}
+
+.option-content p {
+  font-size: 14px;
+  color: var(--bean-gray);
+  margin: 0;
+  transition: var(--bean-transition);
+}
+
+.settings-option:hover .option-content h3,
+.settings-option:hover .option-content p {
+  color: var(--bean-light);
+}
+
+.option-arrow {
+  font-size: 24px;
+  color: var(--bean-gray);
+  transition: var(--bean-transition);
+  z-index: 1;
+  position: relative;
+}
+
+.settings-option:hover .option-arrow {
+  color: var(--bean-light);
+  transform: translateX(4px);
+}
+
+.logout-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1.5px solid var(--bean-gray-border);
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 24px;
+  background-color: var(--bean-error-light);
+  color: var(--bean-error);
+  border: 1.5px solid var(--bean-error-light);
+  border-radius: var(--bean-btn-radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--bean-transition);
+  box-shadow: var(--bean-shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.logout-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(229, 62, 62, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.logout-button:hover::before {
+  left: 100%;
+}
+
+.logout-button:hover {
+  background-color: var(--bean-error);
+  color: var(--bean-light);
+  transform: translateY(-2px);
+  box-shadow: var(--bean-shadow-md);
+}
+
+.logout-icon {
+  font-size: 18px;
+  transition: var(--bean-transition);
+}
+
+.logout-confirmation {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--bean-error-light);
+  border-radius: var(--bean-btn-radius);
+  border-left: 0px solid var(--bean-error);
+}
+
+.logout-confirmation p {
+  color: var(--bean-error);
+  margin: 0 0 16px 0;
+  font-weight: 500;
+}
+
+.logout-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.confirm-button, .cancel-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--bean-btn-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--bean-transition);
+}
+
+.confirm-button {
+  background-color: var(--bean-error);
+  color: var(--bean-light);
+}
+
+.confirm-button:hover {
+  background-color: #c53030;
+  transform: translateY(-2px);
+}
+
+.cancel-button {
+  background-color: var(--bean-gray-light);
+  color: var(--bean-dark);
+}
+
+.cancel-button:hover {
+  background-color: var(--bean-gray);
+  color: var(--bean-light);
+  transform: translateY(-2px);
+}
+
+.wallet-locked-message {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: var(--bean-gray-light);
+  border-radius: var(--bean-btn-radius);
+  color: var(--bean-gray);
+}
+
+.wallet-locked-message p {
+  margin: 0;
+  font-size: 16px;
+}
+
+[data-theme="dark"] .settings-card-container {
+  background-color: var(--bean-gray-light);
+  border-color: var(--bean-gray-border);
+}
+
+[data-theme="dark"] .settings-option {
+  background-color: var(--bean-gray-light);
+  border-color: var(--bean-gray-border);
+}
+
+[data-theme="dark"] .settings-option:hover {
+  background-color: var(--bean-primary);
+}
+
+[data-theme="dark"] .option-icon {
+  background-color: var(--bean-primary);
+  color: var(--bean-light);
+}
+
+[data-theme="dark"] .logout-button {
+  background-color: rgba(245, 101, 101, 0.15);
+  color: var(--bean-error);
+  border-color: rgba(245, 101, 101, 0.2);
+}
+
+[data-theme="dark"] .logout-button:hover {
+  background-color: var(--bean-error);
+}
+
+[data-theme="dark"] .wallet-locked-message {
+  background-color: var(--bean-dark-light);
+  color: var(--bean-gray);
+}
+
+@media (max-width: 768px) {
+  .settings-card-container {
+    padding: 20px;
+    margin: 0 16px;
+  }
+  
+  .settings-header {
+    margin-bottom: 24px;
+  }
+  
+  .settings-title {
+    font-size: 22px;
+  }
+  
+  .settings-option {
+    padding: 16px;
+  }
+  
+  .option-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+  
+  .option-content h3 {
+    font-size: 15px;
+  }
+  
+  .option-content p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-card-container {
+    padding: 16px;
+    margin: 0 12px;
+  }
+  
+  .settings-header {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .back-button {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  .settings-title {
+    font-size: 20px;
+  }
+  
+  .settings-option {
+    padding: 14px;
+    gap: 12px;
+  }
+  
+  .option-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+  
+  .logout-button {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+  
+  .logout-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .confirm-button, .cancel-button {
+    padding: 12px;
+  }
+}

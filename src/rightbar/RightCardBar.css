@@ -1,0 +1,85 @@
+@import '../variables/variables.css';
+
+.RightCard-container {
+  margin: 20px;
+  width: 92%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--bean-transition);
+}
+
+.RightCard-card {
+  background-color: var(--bean-light);
+  border: 1.5px solid var(--bean-gray-border);
+  border-radius: var(--bean-btn-radius);
+  padding: 40px 32px;
+  box-shadow: var(--bean-shadow-md);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  transition: var(--bean-transition);
+}
+
+.RightCard-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--bean-primary);
+  margin-bottom: 16px;
+  transition: var(--bean-transition);
+}
+
+.RightCard-sub-title {
+  font-size: 18px;
+  color: var(--bean-gray);
+  font-weight: 500;
+  background-color: var(--bean-gray-light);
+  padding: 16px;
+  border-radius: var(--bean-btn-radius);
+  transition: var(--bean-transition);
+}
+
+[data-theme="dark"] .RightCard-card {
+  background-color: var(--bean-gray-light);
+  border-color: var(--bean-gray-border);
+}
+
+[data-theme="dark"] .RightCard-sub-title {
+  background-color: var(--bean-dark-light);
+  color: var(--bean-gray);
+}
+
+@media (max-width: 768px) {
+  .RightCard-card {
+    padding: 32px 24px;
+    max-width: 350px;
+  }
+  
+  .RightCard-title {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  
+  .RightCard-sub-title {
+    font-size: 16px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .RightCard-card {
+    padding: 24px 20px;
+    max-width: 300px;
+  }
+  
+  .RightCard-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  
+  .RightCard-sub-title {
+    font-size: 15px;
+    padding: 12px;
+  }
+}

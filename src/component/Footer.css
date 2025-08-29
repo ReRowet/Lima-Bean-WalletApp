@@ -1,0 +1,216 @@
+@import '../variables/variables.css';
+
+.footer-card-container {
+    background-color: var(--bean-light);
+    border-top: 1.5px solid var(--bean-gray-border);
+    padding: 10px 20px 24px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 24px 40px;
+    align-items: center;
+    position: relative;
+}
+
+.theme-toggle-button {
+    grid-row: 1;
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bean-gray-light);
+    color: var(--bean-dark);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--bean-transition);
+    box-shadow: var(--bean-shadow-sm);
+}
+
+.theme-toggle-button:hover {
+    background-color: var(--bean-primary);
+    color: var(--bean-light);
+    transform: translateY(-2px);
+}
+
+.herf-link {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.herf-link:first-of-type {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.herf-link:last-of-type {
+    grid-row: 1;
+    grid-column: 3;
+}
+
+.herf-link a {
+    color: var(--bean-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: var(--bean-transition);
+    padding: 6px 0;
+    position: relative;
+}
+
+.herf-link a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--bean-primary);
+    transition: var(--bean-transition);
+}
+
+.herf-link a:hover {
+    color: var(--bean-primary);
+}
+
+.herf-link a:hover::after {
+    width: 100%;
+}
+
+.limabean {
+    grid-row: 2;
+    grid-column: 1 / span 3;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--bean-gray-border);
+}
+
+.limaBean-wallet {
+    color: var(--bean-gray);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.img-media {
+    grid-row: 1;
+    grid-column: 4;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.img-media a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bean-gray-light);
+    color: var(--bean-dark);
+    font-size: 18px;
+    transition: var(--bean-transition);
+    text-decoration: none;
+}
+
+.img-media a:hover {
+    background-color: var(--bean-primary);
+    color: var(--bean-light);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto auto;
+        gap: 20px;
+    }
+    
+    .theme-toggle-button {
+        grid-row: 1;
+        grid-column: 1;
+    }
+    
+    .herf-link:first-of-type {
+        grid-row: 1;
+        grid-column: 2;
+    }
+    
+    .herf-link:last-of-type {
+        grid-row: 2;
+        grid-column: 1 / span 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+    
+    .img-media {
+        grid-row: 3;
+        grid-column: 1 / span 2;
+        justify-content: center;
+    }
+    
+    .limabean {
+        grid-row: 4;
+        grid-column: 1 / span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-card-container {
+        padding: 30px 16px 20px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto auto;
+    }
+    
+    .theme-toggle-button {
+        grid-row: 1;
+        grid-column: 1;
+        justify-self: center;
+        margin-bottom: 10px;
+    }
+    
+    .herf-link:first-of-type {
+        grid-row: 2;
+        grid-column: 1;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    .herf-link:last-of-type {
+        grid-row: 3;
+        grid-column: 1;
+        justify-content: center;
+    }
+    
+    .img-media {
+        grid-row: 4;
+        grid-column: 1;
+        margin: 10px 0;
+    }
+    
+    .limabean {
+        grid-row: 5;
+        grid-column: 1;
+    }
+    
+    .herf-link:last-of-type {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+}

@@ -1,0 +1,135 @@
+@import '../variables/variables.css';
+
+.RightLogin-card-container {
+    background-color: var(--bean-light);
+    border: 1.5px solid var(--bean-gray-border);
+    border-radius: var(--bean-btn-radius);
+    padding: 32px;
+    box-shadow: var(--bean-shadow-md);
+    width: 100%;
+    max-width: 250px;
+    height: 100%;
+    max-height: 200px;
+    margin: 0 auto;
+    margin-top: 10px;
+    text-align: center;
+    transition: var(--bean-transition);
+}
+
+.RightLogin-header {
+    margin-bottom: 24px;
+}
+
+.RightLogin-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--bean-primary);
+    margin: 0;
+    transition: var(--bean-transition);
+}
+
+.wallet-access-message {
+    font-size: 24px;
+    font-weight: 600;
+    height: 100px;
+    background: linear-gradient(135deg, var(--bean-primary-light), var(--bean-primary));
+    border-radius: var(--bean-btn-radius);
+    padding: 20px;
+    box-shadow: var(--bean-shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: var(--bean-transition);
+}
+
+.wallet-access-message::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent);
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+    transition: var(--bean-transition);
+}
+
+@keyframes shimmer {
+    0% {
+        transform: rotate(45deg) translateX(-100%);
+    }
+
+    100% {
+        transform: rotate(45deg) translateX(100%);
+    }
+}
+
+.wallet-access-message p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--bean-light);
+    font-weight: 500;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+    transition: var(--bean-transition);
+}
+
+.RightLogin-card-container:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bean-shadow-lg);
+}
+
+.RightLogin-card-container:hover .wallet-access-message::before {
+    animation-duration: 1.5s;
+}
+
+[data-theme="dark"] .RightLogin-card-container {
+    background-color: var(--bean-gray-light);
+    border-color: var(--bean-gray-border);
+}
+
+[data-theme="dark"] .wallet-access-message {
+    background: linear-gradient(135deg, var(--bean-primary), var(--bean-primary-light));
+}
+
+@media (max-width: 768px) {
+    .RightLogin-card-container {
+        padding: 24px;
+        max-width: 400px;
+    }
+
+    .RightLogin-title {
+        font-size: 22px;
+    }
+
+    .wallet-access-message {
+        padding: 16px;
+    }
+
+    .wallet-access-message p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .RightLogin-card-container {
+        padding: 20px;
+        max-width: 350px;
+    }
+
+    .RightLogin-title {
+        font-size: 20px;
+    }
+
+    .wallet-access-message {
+        padding: 14px;
+    }
+
+    .wallet-access-message p {
+        font-size: 14px;
+    }
+}

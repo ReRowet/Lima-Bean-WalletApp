@@ -1,0 +1,98 @@
+@import '../variables/variables.css';
+
+.send.disabled,
+.receive.disabled,
+.swap.disabled,
+.mint.disabled,
+.mytoken.disabled,
+.setting.disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  position: relative;
+  overflow: hidden;
+}
+
+.send.disabled:hover::before,
+.receive.disabled:hover::before,
+.swap.disabled:hover::before,
+.mint.disabled:hover::before,
+.mytoken.disabled:hover::before,
+.setting.disabled:hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(200, 200, 200, 0.3); 
+  z-index: 1;
+  border-radius: var(--bean-btn-radius);
+}
+
+.send.disabled:hover::after,
+.receive.disabled:hover::after,
+.swap.disabled:hover::after,
+.mint.disabled:hover::after,
+.mytoken.disabled:hover::after,
+.setting.disabled:hover::after {
+  display: none;
+}
+
+.send.disabled:hover,
+.receive.disabled:hover,
+.swap.disabled:hover,
+.mint.disabled:hover,
+.mytoken.disabled:hover,
+.setting.disabled:hover {
+  background-color: var(--bean-gray-light);
+  border-color: var(--bean-gray-border);
+  transform: none;
+}
+
+.send.disabled:hover .send-button,
+.receive.disabled:hover .receive-button,
+.swap.disabled:hover .swap-button,
+.mint.disabled:hover .mint-button,
+.mytoken.disabled:hover .mytoken-button,
+.setting.disabled:hover .setting-button {
+  color: var(--bean-primary);
+  transform: none;
+}
+
+.send.disabled:hover .title-send-button,
+.receive.disabled:hover .title-receive-button,
+.swap.disabled:hover .title-swap-button,
+.mint.disabled:hover .title-mint-button,
+.mytoken.disabled:hover .title-mytoken-butto,
+.setting.disabled:hover .title-setting-button {
+  color: var(--bean-dark);
+}
+
+[data-theme="dark"] .send.disabled:hover::before,
+[data-theme="dark"] .receive.disabled:hover::before,
+[data-theme="dark"] .swap.disabled:hover::before,
+[data-theme="dark"] .mint.disabled:hover::before,
+[data-theme="dark"] .mytoken.disabled:hover::before,
+[data-theme="dark"] .setting.disabled:hover::before {
+  background-color: rgba(100, 100, 100, 0.4); 
+}
+
+
+.send > div,
+.receive > div,
+.swap > div,
+.mint > div,
+.mytoken > div,
+.setting > div {
+  position: relative;
+  z-index: 2; 
+}
+
+.send.disabled:active,
+.receive.disabled:active,
+.swap.disabled:active,
+.mint.disabled:active,
+.mytoken.disabled:active,
+.setting.disabled:active {
+  animation: none;
+}

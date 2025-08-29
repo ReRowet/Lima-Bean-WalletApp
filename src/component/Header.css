@@ -1,0 +1,233 @@
+@import '../variables/variables.css';
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background-color: var(--bean-light);
+    border-bottom: 1.5px solid var(--bean-gray-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: var(--bean-transition);
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--bean-primary);
+    transition: var(--bean-transition);
+}
+
+.ghost-bean {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 4px;
+    border: 2px solid transparent;
+    transition: var(--bean-transition);
+    cursor: pointer;
+    border-color: var(--bean-primary);
+}
+
+.ghost-bean:hover {
+    border-color: var(--bean-primary);
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: var(--bean-shadow-md);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--bean-btn-radius);
+    color: var(--bean-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--bean-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.link-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--bean-primary-light), transparent);
+    transition: left 0.5s ease;
+}
+
+.link-item:hover::before {
+    left: 100%;
+}
+
+.link-item:hover {
+    background-color: var(--bean-gray-light);
+    color: var(--bean-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--bean-shadow-md);
+}
+
+.globe-icon,
+.bean-icon {
+    font-size: 18px;
+    transition: var(--bean-transition);
+}
+
+.link-item:hover .globe-icon,
+.link-item:hover .bean-icon {
+    transform: scale(1.2);
+    color: var(--bean-primary);
+}
+
+.wallet-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.wallet-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--bean-btn-radius);
+    color: var(--bean-dark);
+    font-weight: 500;
+    transition: var(--bean-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.wallet-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--bean-primary-light), transparent);
+    transition: left 0.5s ease;
+}
+
+.wallet-info:hover::before {
+    left: 100%;
+}
+
+.wallet-info:hover {
+    background-color: var(--bean-gray-light);
+    color: var(--bean-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--bean-shadow-md);
+}
+
+.wallet-bean {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 4px;
+    border: 2px solid transparent;
+    transition: var(--bean-transition);
+    cursor: pointer;
+    border-color: var(--bean-primary);
+}
+
+.wallet-bean:hover {
+    border-color: var(--bean-primary);
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: var(--bean-shadow-md);
+}
+
+.wallet-info.error {
+  background-color: var(--bean-error-light);
+  color: var(--bean-error);
+}
+
+.wallet-info.error:hover {
+  background-color: var(--bean-error);
+  color: var(--bean-light);
+}
+
+@media (max-width: 900px) {
+  .header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+  
+  .icon {
+    font-size: 18px;
+  }
+  
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 12px;
+    gap: 12px;
+  }
+  
+  .link-item {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  .wallet-info {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wallet-profile {
+    gap: 12px;
+  }
+  
+  .wallet-info {
+    display: none; 
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 10px 12px;
+  }
+  
+  .icon {
+    font-size: 16px;
+  }
+  
+  .nav-links {
+    gap: 8px;
+  }
+  
+  .link-item {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  
+  .ghost-bean {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .wallet-bean {
+    width: 36px;
+    height: 36px;
+  }
+}

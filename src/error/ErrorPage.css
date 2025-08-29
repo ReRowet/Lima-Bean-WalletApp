@@ -1,0 +1,11 @@
+.error-page {
+    display: flex;
+    justify-content: center;
+    max-width: 100vw;
+    max-height: 100vw;
+}
+
+.error-page h1 {
+    font-family:'Courier New', Courier, monospace;
+    margin: 300px;
+}

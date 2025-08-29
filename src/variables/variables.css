@@ -1,0 +1,42 @@
+:root {
+  --bean-light: #ffffff;
+  --bean-gray-border: #e0e0e0;
+  --bean-gray: #6c757d;
+  --bean-gray-light: #f8f9fa;
+  --bean-primary: #6f42c1;
+  --bean-primary-light: #b38ef7;
+  --bean-dark: #343a40;
+  --bean-dark-light: #495057;
+  --bean-btn-radius: 8px;
+  --bean-transition: all 0.2s ease;
+  --bean-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --bean-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --bean-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --bean-error: #e53e3e;
+  --bean-error-light: rgba(229, 62, 62, 0.1);
+  --bean-strength-weak: #e74c3c;
+  --bean-strength-average: #f39c12;
+  --bean-strength-strong: #2ecc71;
+}
+
+[data-theme="dark"] {
+  --bean-light: #1a1a1a;
+  --bean-gray-border: #404040;
+  --bean-gray: #a0a0a0;
+  --bean-gray-light: #2d2d2d;
+  --bean-primary: #8d68d8;
+  --bean-primary-light: #6a40bf;
+  --bean-dark: #e0e0e0;
+  --bean-dark-light: #c0c0c0;
+  --bean-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --bean-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --bean-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --bean-error: #f56565;
+  --bean-error-light: rgba(245, 101, 101, 0.15);
+}
+
+body {
+  background-color: var(--bean-light);
+  color: var(--bean-dark);
+  transition: var(--bean-transition);
+}

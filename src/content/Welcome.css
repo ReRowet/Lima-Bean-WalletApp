@@ -1,0 +1,166 @@
+@import '../variables/variables.css';
+
+.welcome-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 24px;
+  background-color: var(--bean-light);
+  border-radius: 20px;
+  box-shadow: var(--bean-shadow-lg);
+  max-width: 600px;
+  margin: 40px auto;
+  transition: var(--bean-transition);
+  border: 1px solid var(--bean-gray-border);
+}
+
+.welcome-card {
+  margin-bottom: 32px;
+}
+
+.ghost-bean-welcome {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  transition: var(--bean-transition);
+  filter: drop-shadow(0 6px 12px rgba(111, 66, 193, 0.25));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.welcome-title {
+  margin-bottom: 20px;
+}
+
+.welcome-title h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--bean-primary);
+  margin: 0;
+  transition: var(--bean-transition);
+}
+
+.welcome-sub-title {
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+
+.welcome-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--bean-gray);
+  margin: 0;
+  line-height: 1.6;
+  transition: var(--bean-transition);
+}
+
+.creat-new-wallet,
+.import-existing-wallet {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.create-new-wallet-button,
+.import-existing-wallet-button {
+  width: 100%;
+  padding: 16px 28px;
+  border-radius: var(--bean-btn-radius);
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+  transition: var(--bean-transition);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.create-new-wallet-button {
+  background-color: var(--bean-primary);
+  color: var(--bean-light);
+  box-shadow: var(--bean-shadow-md);
+}
+
+.create-new-wallet-button::before,
+.import-existing-wallet-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.create-new-wallet-button:hover::before,
+.import-existing-wallet-button:hover::before {
+  left: 100%;
+}
+
+.create-new-wallet-button:hover {
+  background-color: var(--bean-primary-light);
+  transform: translateY(-3px);
+  box-shadow: var(--bean-shadow-lg);
+}
+
+.import-existing-wallet-button {
+  background-color: transparent;
+  color: var(--bean-primary);
+  border: 2px solid var(--bean-primary);
+  box-shadow: var(--bean-shadow-sm);
+}
+
+.import-existing-wallet-button:hover {
+  background-color: var(--bean-primary-light);
+  color: var(--bean-light);
+  transform: translateY(-3px);
+  box-shadow: var(--bean-shadow-md);
+}
+
+@media (max-width: 600px) {
+  .welcome-card-container {
+    padding: 40px 20px;
+    margin: 24px 16px;
+  }
+
+  .ghost-bean-welcome {
+    width: 140px;
+    height: 140px;
+  }
+
+  .welcome-title h1 {
+    font-size: 26px;
+  }
+
+  .welcome-subtitle {
+    font-size: 16px;
+  }
+
+  .create-new-wallet-button,
+  .import-existing-wallet-button {
+    padding: 14px 22px;
+    font-size: 15px;
+  }
+}
+
+[data-theme="dark"] .welcome-card-container {
+  border-color: var(--bean-gray-border);
+}
+
+[data-theme="dark"] .ghost-bean-welcome {
+  filter: drop-shadow(0 6px 12px rgba(141, 104, 216, 0.4));
+}
